@@ -1,0 +1,25 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+﻿
+
+    @{
+        if (User?.Identity != null && User.Identity.IsAuthenticated)
+        {
+            if (User.IsInRole("Administrador"))
+            {
+                Layout = "/Views/Shared/_Admin.cshtml"; 
+            }
+            else if (User.IsInRole("Supervisor"))
+            {
+                Layout = "/Views/Shared/_Supervisor.cshtml"; 
+            }
+            else if (User.IsInRole("Tecnico"))
+            {
+                Layout = "/Views/Shared/_Tecnico.cshtml"; 
+            }
+
+        }
+        else
+        {
+            Layout = "/Views/Shared/_Layout.cshtml"; 
+        }
+    }
